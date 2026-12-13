@@ -19,18 +19,18 @@
 
 # Sumitsugi · 墨継ぎ
 
-**Sumitsugi ranks possible readings for damaged Japanese text.** Mark a doubtful token with `<mask>` and the model reads both sides of the gap. A proofreader can compare the alternatives with the scan, or an OCR system can combine them with visual scores.
+**Sumitsugi ranks corrections for Japanese OCR text.** Replace an uncertain token with `<mask>`. The model uses the surrounding text to predict which token belongs there.
 
 > 雨が降っているので、**▢** をさして歩いた。<br>
 > **傘**　87.03%　　 **かさ**　3.61%　　 **カサ**　3.54%
 
-Here the first three candidates all read *kasa*. Context points to an umbrella, but only the page can tell us which spelling the author used.
+All three candidates read *kasa* and mean “umbrella” here. Compare them with the scan to identify the original spelling, or combine their probabilities with the OCR engine’s visual scores.
 
-Built on [ModernBERT-Ja](https://huggingface.co/sbintuitions/modernbert-ja-310m), Sumitsugi puts the original token in its **top five 81.25%** of the time on 84 development pages with known OCR substitution locations. Its first choice recovers **62.15%** of masked tokens, up from 36.91% for the base model.
+On 84 OCR development pages with known substitution locations, Sumitsugi recovered **62.15%** of masked tokens on its first choice, up from 36.91% for [ModernBERT-Ja](https://huggingface.co/sbintuitions/modernbert-ja-310m). Its top five predictions included the original token **81.25%** of the time.
 
 ## Try one gap
 
-Install PyTorch and Transformers in a Python environment. The example runs on CPU with standard Transformers classes and no remote code.
+Each `<mask>` represents **one token**, which can span several characters. Run this example on CPU with PyTorch and Transformers.
 
 ```bash
 python -m pip install torch "transformers==5.27.1"
@@ -55,15 +55,17 @@ for token_id in scores.topk(3).indices.tolist():
     print(tokenizer.decode([token_id]), f"{scores[token_id]:.2%}")
 ```
 
-One mask stands for **one tokenizer token**, which can span several characters. The snippet prints the first gap. For several masks, each row of `logits` corresponds to one gap in reading order. A single forward pass scores them in parallel.
+For multiple masks, the model scores all positions in one pass. Each row of `logits` corresponds to one mask in reading order. The example prints the top three candidates for the first mask.
 
-## Japanese OCR recovery
+## OCR development results
+
+We aligned OCR drafts with reference pages and masked the tokens affected by substitutions. The reference supplied the surrounding text and the number of tokens to predict. We scored each model in one pass and selected the checkpoint with the highest top-1 token accuracy.
 
 | OCR development set | Count | Base | Sumitsugi | Change¹ |
 |:---|---:|---:|---:|---:|
 | Token · top 1 | 3,083 | 36.91% | **62.15%** | +25.24 |
 | Token · top 5 | 3,083 | 54.01% | **81.25%** | +27.25 |
-| Full span · exact | 1,410 | 41.28% | **60.21%** | +18.94 |
+| Span · exact match | 1,410 | 41.28% | **60.21%** | +18.94 |
 | Isolated substitution | 1,179 | 46.14% | 62.51% | +16.37 |
 | Adjacent substitutions | 231 | 16.45% | **48.48%** | +32.03 |
 | Punctuation or character width | 370 | 48.11% | 74.05% | +25.95 |
@@ -71,16 +73,7 @@ One mask stands for **one tokenizer token**, which can span several characters. 
 
 ¹ Percentage points, calculated before rounding. The last two categories can overlap the isolated and adjacent groups.
 
-**How to read the numbers.** We align OCR drafts to reference pages and mask the reference tokens covered by substitution runs. The surrounding text and the number of missing tokens come from the reference. A span counts only when every covered token is correct. Top 5 measures per-token coverage. The model makes one pass.
-
-The biggest gain came on adjacent substitutions. Sumitsugi recovered **112 of 231** spans in full, compared with 38 for the base model.
-
-<details>
-<summary>Evaluation scope and error breakdown</summary>
-
-We selected the model by development token accuracy. These figures measure masked recovery only. Held-out performance, end-to-end character error rate and the effects of upstream error detection remain unmeasured. Insertions and deletions are excluded. Of 1,410 reference spans, 230 consist of a single newline. The kana voicing group contains 65 examples, with 45 correct for the base model and 42 for Sumitsugi.
-
-</details>
+A span counts as correct when the first prediction matches every token in it. Of the 1,410 spans, 230 contain a single newline. The largest gain came on adjacent substitutions, where Sumitsugi recovered **112 of 231** spans in full, up from 38 for the base model.
 
 ## Training recipe
 
@@ -95,14 +88,14 @@ We selected the model by development token accuracy. These figures measure maske
 | Optimizer | AdamW, peak learning rate 3e-5, 150 warmup steps, cosine decay |
 | Hardware | One TPU v5e, BF16 autocast and FP32 prediction-head normalization |
 
-The learning rate follows a 3,000-step schedule. The published weights come from update 750. General text includes Japanese Wikipedia, KAKEN and Aozora Bunko. Document sources include National Diet Library material and Bank of Japan research papers. The [source manifest](https://github.com/kopigopi/Sumitsugi/blob/main/configs/sources.json) and [PDF inventory](https://github.com/kopigopi/Sumitsugi/blob/main/configs/pdf.json) identify the inputs. Original documents, OCR drafts and training shards are excluded.
+The [source manifest](https://github.com/kopigopi/Sumitsugi/blob/main/configs/sources.json) lists Japanese Wikipedia, KAKEN, Aozora Bunko and National Diet Library materials. The [PDF inventory](https://github.com/kopigopi/Sumitsugi/blob/main/configs/pdf.json) lists Bank of Japan research papers.
 
-### Why 394M?
-
-The upstream name refers to the base model. The saved checkpoint contains **distinct** input embeddings and decoder weights. The release sets `tie_word_embeddings=false` to preserve both matrices when loading. The resulting model has **393,948,160 parameters**. The original FP32 Safetensors file is unchanged.
+Sumitsugi has **393,948,160 parameters**. Setting `tie_word_embeddings=false` preserves the separate input embedding and decoder matrices when loading the FP32 weights.
 
 <details>
-<summary>Additional development measurements and provenance</summary>
+<summary>Checkpoint, calibration and clean document results</summary>
+
+The published checkpoint comes from update 750 of a 3,000-step learning rate schedule.
 
 | Measurement | Base | Sumitsugi |
 |:---|---:|---:|
@@ -112,7 +105,7 @@ The upstream name refers to the base model. The saved checkpoint contains **dist
 | Mean confidence when wrong | 32.92% | 38.43% |
 | Clean documents, top 1 | 63.98% | 66.94% |
 
-The auxiliary split uses 224 clean pages with synthetic OCR-style masks and seed 42. Scores are model probabilities. Validate any automatic replacement threshold on your own scans.
+The clean document evaluation used 224 pages with synthetic OCR-style masks and seed 42. For automatic correction, set the probability threshold using labeled examples from your scans.
 
 [Training configuration](https://github.com/kopigopi/Sumitsugi/blob/main/results/train-config.json) · [All development measurements](https://github.com/kopigopi/Sumitsugi/blob/main/results/dev-750.json) · [Base revision](https://huggingface.co/sbintuitions/modernbert-ja-310m/tree/77675fc96a7e445e982e2ba90246b816efc74ec6)
 
@@ -125,7 +118,7 @@ The auxiliary split uses 224 clean pages with synthetic OCR-style masks and seed
 | Align substitutions, then map characters to token spans | [Alignment](src/align.py) · [Windows](src/window.py) |
 | Sample masks and train on the selected hidden states | [Collator](src/collator.py) · [Training](src/training.py) |
 | Inspect selection and scoring | [Evaluation](scripts/evaluate.py) · [Metrics](src/metrics.py) |
-| Prepare a new corpus and run the scripts | [Recipe](docs/recipe.md) · [数据准备](docs/data.zh-CN.md) |
+| Prepare a new corpus and run the scripts | [Data preparation](docs/data.md) · [Training and evaluation](docs/recipe.md) |
 
 To run the CPU tests on Linux, use Python 3.13 with `curl` and `rclone` on PATH. The tokenizer setup downloads public files. The transfer test uses local directories.
 

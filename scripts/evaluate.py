@@ -1,4 +1,4 @@
-"""Deterministic dev evaluation and paired post-selection test evaluation."""
+"""Compare the selected checkpoint and base model on the OCR test split."""
 import argparse
 import json
 from pathlib import Path
@@ -75,12 +75,12 @@ def final(root, output, device, *, step_750=False):
         raise RuntimeError(f"Evaluation requires history through step {end} and no prior {report.name}")
     best = max(history[1:], key=score)
     if step_750 and best["step"] != 750:
-        raise RuntimeError("The selected model is not the step 750 checkpoint")
+        raise RuntimeError(f"The selected model is from step {best['step']}, expected step 750")
     profile = json.loads((root / "ocr_error_profile.json").read_text())
     model = load_model(config, device, output / "best")
     selected = dict(step=best["step"], **dev(model, root, profile))
     if score(selected) != score(best):
-        raise RuntimeError("Best model does not reproduce selected dev score")
+        raise RuntimeError(f"Reloaded OCR top-1 accuracy is {score(selected)}, expected {score(best)}")
     rows = read_split(root, "real_ocr_aligned", "test").to_pylist()
     selected["test"] = evaluate(model, rows, profile, True)
     del model
@@ -93,7 +93,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--step-750", action="store_true", help="Run the separate step 750 evaluation")
+    parser.add_argument("--step-750", action="store_true",
+                        help="Evaluate a run paused at step 750 with that checkpoint selected")
     args = parser.parse_args()
     import torch_tpu
 

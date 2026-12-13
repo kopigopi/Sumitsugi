@@ -1,21 +1,19 @@
 # Training and evaluation
 
-[Overview](../README.md) · [Data preparation in Chinese](data.zh-CN.md) · [Run configuration](../results/train-config.json)
+[Overview](../README.md) · [Data preparation](data.md) · [Run configuration](../results/train-config.json)
 
 ## From pages to masks
 
 1. Fetch the [pinned sources](../configs/sources.json) and verify PDF hashes. Split by book before building text windows. The two National Diet Library sources share book identifiers.
-2. Normalize to NFC, filter low-quality text and deduplicate documents. Preserve width, punctuation and line breaks. The [preparation commands](data.zh-CN.md) require separate access to the MinerU OCR service. Only submit material you have permission to process.
-3. Align the OCR draft to its reference with character edit operations. Discard pairs whose lengths differ by more than 15% of the reference or whose edit distance exceeds 25%. Group adjacent substitutions and map each run to a half-open token interval. Insertions and deletions do not become targets.
-4. Build windows of up to 2,048 tokens with 256-token overlap. The [packer](../scripts/pack.py) stores the reference IDs, OCR draft IDs, substitution spans and error categories. Training draws examples by domain rather than by corpus size.
-
-The training corpus and OCR service outputs are not bundled. Regenerating drafts with another engine or service revision can change the alignments and scores. The original run configuration records the training revision for provenance. Use your own checkout revision for a new run.
+2. Normalize text to NFC, filter low-quality text and remove duplicate documents. Preserve character width, punctuation and line breaks. [Generate OCR drafts](data.md#run-ocr) with MinerU. The OCR engine and service version can affect alignments and scores.
+3. Align each OCR draft with its reference by character. Discard pairs if the length difference exceeds 15% of the reference length or the edit distance exceeds 25%. Map each run of consecutive substitutions to a half-open token interval.
+4. Build windows of up to 2,048 tokens with a 256-token overlap. The [packer](../scripts/pack.py) stores reference and OCR draft token IDs, substitution spans and error categories. The sampler draws windows using the [domain weights](../results/train-config.json).
 
 ## Train on TPU
 
-The reference environment used Python 3.13, PyTorch 2.14.1, TorchTPU 0.2.0, Transformers 5.24.1 and PyArrow 26.0.1 on one v5e. Use an environment with native TorchTPU. The CPU test requirements are separate.
+The training run used a single TPU v5e with native TorchTPU 0.2.0, Python 3.13, PyTorch 2.14.1, Transformers 5.24.1 and PyArrow 26.0.1.
 
-After preparing the pack, start with ten updates. The second command resumes the same schedule from the trusted state in the output directory.
+Run ten updates to test checkpoint saving and loading. The second command resumes from `latest/state.pt` and continues the same schedule. Use a trusted run directory.
 
 ```bash
 pack=dist/dllm_finetune_pack
@@ -25,19 +23,26 @@ python -m scripts.train "$pack" "$run" --commit "$revision" --smoke
 python -m scripts.train "$pack" "$run" --commit "$revision"
 ```
 
-The full command targets 3,000 updates. It evaluates every 250 updates, saves training state to `latest/state.pt`, and replaces `best/` when OCR development token top-1 improves. The published model contains inference weights only. Its input and decoder matrices are distinct. Verify weight sharing on your training backend before comparing runs.
+The full command targets 3,000 updates. Every 250 updates, the trainer evaluates the model and saves `latest/state.pt`. It updates `best/` whenever top-1 token accuracy improves on the OCR development set.
 
-## Evaluate a completed run
+## Evaluate the selected checkpoint
+
+Use the training pack and the run directory containing `train_config.json`, `eval_history.json` and `best/`.
 
 ```bash
 python -m scripts.evaluate "$pack" "$run"
 ```
 
-The evaluator checks the full development history, reloads the selected model and reproduces the development score before comparing it with the base model on the test split. It writes `final_eval_report.json`. For a separately planned evaluation of a run paused at exactly step 750 with that step selected, add `--step-750`. This writes `step_750_eval_report.json` separately. Neither command accepts a standalone Hub download in place of the training run directory. Keep test results out of model selection.
+The evaluator checks the development history and reproduces the selected checkpoint’s top-1 score. It then compares the checkpoint with the base model on the OCR test split. Each command requires a complete history through the indicated update and writes its report once.
 
-## Inspect the published numbers
+| Command option | Last update | Selection | Report |
+|:---|---:|:---|:---|
+| Default | 3,000 | Highest development top-1 accuracy | `final_eval_report.json` |
+| `--step-750` | 750 | Update 750 must have been selected | `step_750_eval_report.json` |
 
-[Development measurements](../results/dev-750.json) include steps 0, 250, 500 and 750. To check the token recovery curve without accessing the corpus, run the following from the repository root.
+## Inspect development results
+
+Print top-1 and top-5 token accuracy at each recorded update from the repository root.
 
 ```python
 import json

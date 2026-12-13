@@ -10,7 +10,7 @@ REMOTE = "gdrive:vit_cnn_dllm/dllm_finetune_pack"
 def upload(remote=REMOTE):
     report = json.loads((ROOT/"qa_report.json").read_text())
     if report["passed"] != 6 or not (PACK/"ocr_error_profile.json").exists():
-        raise ValueError("Full QA required")
+        raise ValueError("Upload requires six passing checks and ocr_error_profile.json")
     transfer(ROOT, remote)
 
 

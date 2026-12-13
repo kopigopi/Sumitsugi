@@ -132,7 +132,7 @@ def reserve(db, key):
 
 
 def rejection(log, filename):
-    # Only an initial rejection is safe to retry. A later poll may also fail.
+    # A polling error can follow a successful submission. Retry initial rejections only.
     lines = log.strip().splitlines()
     if len(lines) != 2 or lines[0] != f"Thinking... {filename}":
         return
