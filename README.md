@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <a href="https://huggingface.co/kopigopi/Sumitsugi-394M/tree/main"><strong>📥 Model Download</strong></a> &nbsp;|&nbsp;
-  <a href="https://github.com/kopigopi/Sumitsugi/blob/main/docs/recipe.md"><strong>📖 Training Guide</strong></a> &nbsp;|&nbsp;
-  <a href="https://github.com/kopigopi/Sumitsugi/blob/main/results/dev-750.json"><strong>📊 Dev Results</strong></a>
+  <a href="https://huggingface.co/kopigopi/Sumitsugi-394M/tree/main"><strong>⇩ Model Download</strong></a> &nbsp;|&nbsp;
+  <a href="https://github.com/kopigopi/Sumitsugi/blob/main/docs/recipe.md"><strong>☰ Training Guide</strong></a> &nbsp;|&nbsp;
+  <a href="https://github.com/kopigopi/Sumitsugi/blob/main/results/dev-750.json"><strong>↗ Dev Results</strong></a>
   <br>
   <a href="https://github.com/kopigopi/Sumitsugi/blob/main/docs/ja.md">日本語</a> &nbsp;·&nbsp;
   <a href="https://github.com/kopigopi/Sumitsugi/blob/main/docs/zh-CN.md">简体中文</a>
