@@ -1,10 +1,19 @@
 ![Sumitsugi • 墨継ぎ • Japanese document recovery](docs/assets/cover.png)
 
 <p align="center">
-  <a href="https://huggingface.co/kopigopi/Sumitsugi-394M"><b>Model weights</b></a>　·　
-  <a href="https://github.com/kopigopi/Sumitsugi"><b>Source code</b></a>　·　
-  <a href="https://github.com/kopigopi/Sumitsugi/blob/main/results/dev-750.json"><b>Dev results</b></a>　·　
-  <a href="https://github.com/kopigopi/Sumitsugi/blob/main/docs/ja.md">日本語</a>　·　
+  <a href="https://github.com/kopigopi/Sumitsugi"><img alt="GitHub · Sumitsugi" height="26" src="https://img.shields.io/badge/GitHub-Sumitsugi-5368d9?logo=github&amp;logoColor=white&amp;labelColor=41444b"></a>
+  <a href="https://huggingface.co/kopigopi/Sumitsugi-394M"><img alt="Hugging Face · Sumitsugi-394M" height="26" src="https://img.shields.io/badge/Hugging%20Face-Sumitsugi--394M-ffcc45?logo=huggingface&amp;labelColor=41444b"></a>
+  <br>
+  <a href="https://huggingface.co/kopigopi/Sumitsugi-394M/blob/main/model.safetensors"><img alt="Safetensors · FP32" height="24" src="https://img.shields.io/badge/Safetensors-FP32-167f76?logo=pytorch&amp;logoColor=ff7959&amp;labelColor=41444b"></a>
+  <a href="https://github.com/kopigopi/Sumitsugi/blob/main/LICENSE"><img alt="License · Apache 2.0" height="24" src="https://img.shields.io/badge/License-Apache%202.0-dadfe7?logo=apache&amp;logoColor=white&amp;labelColor=41444b"></a>
+</p>
+
+<p align="center">
+  <a href="https://huggingface.co/kopigopi/Sumitsugi-394M/tree/main"><strong>📥 Model Download</strong></a> &nbsp;|&nbsp;
+  <a href="https://github.com/kopigopi/Sumitsugi/blob/main/docs/recipe.md"><strong>📖 Training Guide</strong></a> &nbsp;|&nbsp;
+  <a href="https://github.com/kopigopi/Sumitsugi/blob/main/results/dev-750.json"><strong>📊 Dev Results</strong></a>
+  <br>
+  <a href="https://github.com/kopigopi/Sumitsugi/blob/main/docs/ja.md">日本語</a> &nbsp;·&nbsp;
   <a href="https://github.com/kopigopi/Sumitsugi/blob/main/docs/zh-CN.md">简体中文</a>
 </p>
 
@@ -49,8 +58,6 @@ for token_id in scores.topk(3).indices.tolist():
 One mask stands for **one tokenizer token**, which can span several characters. The snippet prints the first gap. For several masks, each row of `logits` corresponds to one gap in reading order. A single forward pass scores them in parallel.
 
 ## Japanese OCR recovery
-
-![Token recovery and exact matches on adjacent substitutions during fine-tuning](docs/assets/recovery.png)
 
 | OCR development set | Count | Base | Sumitsugi | Change¹ |
 |:---|---:|---:|---:|---:|
