@@ -1,0 +1,8 @@
+{
+  "wiki": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.ja/train-00000-of-00015.parquet",
+  "llm_jp": "https://huggingface.co/datasets/Podtech/llm-jp-corpus-v4-ja_kaken/resolve/c81efa4cf38203666ed05af98e0f9d526962a64a/0000.jsonl.gz",
+  "aozora": "https://huggingface.co/datasets/globis-university/aozorabunko-clean/resolve/42a9c9c0f1d67e6a5554d9bea4201973dc9b049c/aozorabunko-dedupe-clean.jsonl.gz",
+  "ndl_p1": "https://lab.ndl.go.jp/dataset/pdm_ocr_dataset/line/tosho_all_linejson.zip",
+  "ndl_p2": "https://lab.ndl.go.jp/dataset/pdm_ocr_dataset/morpho/ndlocr_xml.zip",
+  "tsv": "https://lab.ndl.go.jp/dataset/r3ocrproject/ocrprogram/housetsulist_NDL.tsv"
+}

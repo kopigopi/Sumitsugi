@@ -1,0 +1,301 @@
+{
+  "revision": "41435899bda8e47db4a9a61ea9f40feb1c10aed7",
+  "base": "https://www.imes.boj.or.jp/research/papers/japanese/",
+  "docs": [
+    {
+      "file": "kk44-3-3.pdf",
+      "sha256": "0693134ef439589f7d3158a8af4de4248865300c680ca83ab0e4c3d10fced09d",
+      "pages": 58
+    },
+    {
+      "file": "kk44-3-2.pdf",
+      "sha256": "eb3061da24d77547e9b88b4c6276f633bc80ba34a7f46a0666f7aa43f2592e3e",
+      "pages": 64
+    },
+    {
+      "file": "kk44-3-1.pdf",
+      "sha256": "0f41c58fa4272cf6fd749c9c25887e82abf1e8920136b68c6f1f09693c9e883d",
+      "pages": 14
+    },
+    {
+      "file": "kk44-2-2.pdf",
+      "sha256": "e49e9895e8a2f0e0ad1d4b79280df8cf5b24768e05b61d92f644e143be8603e5",
+      "pages": 36
+    },
+    {
+      "file": "kk44-2-1.pdf",
+      "sha256": "404d13f839aff2e073ff10c48f7b7ca70ca7f959728b8877a49f97c46a555fd2",
+      "pages": 52
+    },
+    {
+      "file": "kk44-1-4.pdf",
+      "sha256": "670495db8103806bc7267bac898edca4b964362ad00da3b1948f0ed56bda71bd",
+      "pages": 26
+    },
+    {
+      "file": "kk44-1-3.pdf",
+      "sha256": "ad7000c8e555e1c260a449e77c76128f9ed1b32df1f6d8a0e2ae9d552b38f82b",
+      "pages": 40
+    },
+    {
+      "file": "kk44-1-2.pdf",
+      "sha256": "3e0352636675c63f7d39979d7cfaded6d9c9ad4b08b92075bb62bd1f95b96852",
+      "pages": 30
+    },
+    {
+      "file": "kk44-1-1.pdf",
+      "sha256": "da6fff0fe73e33bd17f6903d7002be746924f27fd05cd2fcffe26ae62b2d2379",
+      "pages": 18
+    },
+    {
+      "file": "kk43-4-6.pdf",
+      "sha256": "5d51da781fec721b5a5466c8b9fa453765bea3244e94c8026cd0b99195f5011a",
+      "pages": 34
+    },
+    {
+      "file": "kk43-4-5.pdf",
+      "sha256": "72110a6a089e5210993af308713d6c3b289a1015515dec50b968bc978cd83f1f",
+      "pages": 28
+    },
+    {
+      "file": "kk43-4-4.pdf",
+      "sha256": "983dfdfd5ef6a46f0aa99026ba0d3933b889ad801e05c2061cf8bd33df04ba4a",
+      "pages": 26
+    },
+    {
+      "file": "kk43-4-3.pdf",
+      "sha256": "a06a7a7f827027a24209a4777bcf6ec42f0a4c5d3e3db961d23db455c4923d6b",
+      "pages": 22
+    },
+    {
+      "file": "kk43-4-2.pdf",
+      "sha256": "8b67acd6efe789d4bb5f7a34ef99606dedc52c8bc8a5848d83bc794e25d1d29c",
+      "pages": 10
+    },
+    {
+      "file": "kk43-4-1.pdf",
+      "sha256": "ba317477e0bdd122f5fae1a9e86d9d9d013556132b5b9c14b689e810c4634f20",
+      "pages": 36
+    },
+    {
+      "file": "kk43-3-2.pdf",
+      "sha256": "a0cdd579010a83bf8dcc56f4c094b7458c2f8d95486c130e1b51b12912f142dd",
+      "pages": 36
+    },
+    {
+      "file": "kk43-3-1.pdf",
+      "sha256": "cb2163ab9aceeb2e55d6728102a9a727a8369e8ec6cdee4285b381b9e64d89f9",
+      "pages": 14
+    },
+    {
+      "file": "kk43-2-2.pdf",
+      "sha256": "0681288494095ff5abeda73f52afb821ecbe91e6df9e85032b72f16ca1e33a64",
+      "pages": 42
+    },
+    {
+      "file": "kk43-2-1.pdf",
+      "sha256": "af0c9dc5a91232a0d76f555d82d0cfb35f022dd24360ca66780f7676527556c9",
+      "pages": 32
+    },
+    {
+      "file": "kk43-1-3.pdf",
+      "sha256": "be72b65b2b261c0a1bff3f20a163652bd9882a59607a518b6a39e3bacd6e277e",
+      "pages": 38
+    },
+    {
+      "file": "kk43-1-2.pdf",
+      "sha256": "859364682206f907d633aea5599e91a7e8fa9b77b7f532260dbb1e7ab9b90491",
+      "pages": 22
+    },
+    {
+      "file": "kk43-1-1.pdf",
+      "sha256": "f3cdeaf146924cfd3b70bb06a580703cb237b838c825f320510f4b1739f1a407",
+      "pages": 48
+    },
+    {
+      "file": "kk42-4-3.pdf",
+      "sha256": "5c8a6b55a6676582e6b61df4ce9e8cc2f631277d7cab631ca45878030f2bff9d",
+      "pages": 30
+    },
+    {
+      "file": "kk42-4-2.pdf",
+      "sha256": "160dec91b9f2b2efb68695fa2528a8bd1bdd03cc9fd35191cc6b003ec197ae50",
+      "pages": 6
+    },
+    {
+      "file": "kk42-4-1.pdf",
+      "sha256": "86c38dac0811dc997d408a5a8f470477508fbeba41453c39bf6341c1d14621cc",
+      "pages": 32
+    },
+    {
+      "file": "kk42-3-2.pdf",
+      "sha256": "cd6b2be9114987f603cbbb7066b90aa16230b8589c84ab4a5b67de900de2b602",
+      "pages": 52
+    },
+    {
+      "file": "kk42-3-1.pdf",
+      "sha256": "95f5e36fb78791eb46598b205a1fbec256fd3b6e9eb7c7800d3741ca056c2811",
+      "pages": 16
+    },
+    {
+      "file": "kk42-2-1.pdf",
+      "sha256": "34a6ba3dd9e07b216bbe9b7be6ee194909b81a91463ceea21003a1f1ea4c8a2a",
+      "pages": 66
+    },
+    {
+      "file": "kk42-1-1.pdf",
+      "sha256": "b2d135788246c326f83ed30a3ae0f967d4bc6ccd7058f1eda857834780de0645",
+      "pages": 48
+    },
+    {
+      "file": "kk41-4-5.pdf",
+      "sha256": "7973545bff5205eb5d4fd45dd05b95e06b0743748cb95bfe73bf464701e02a2f",
+      "pages": 26
+    },
+    {
+      "file": "kk41-4-4.pdf",
+      "sha256": "24fb14e0befb9cff7f429a19fa13401eb00f593e0581581db924cb9c2f3b097d",
+      "pages": 38
+    },
+    {
+      "file": "kk41-4-3.pdf",
+      "sha256": "1959834d557d9adefb44e007d2363d2296221fcf199253bbe3bc7704b7d567b5",
+      "pages": 38
+    },
+    {
+      "file": "kk41-4-2.pdf",
+      "sha256": "fe4f59550780dc3ba558c3c0e1cbd8c5bb84d040d83421332b147da96a7e3b0b",
+      "pages": 4
+    },
+    {
+      "file": "kk41-4-1.pdf",
+      "sha256": "b6e929f4cdf5f9ac191afe641bbb5009fef47a724bebf6d15686b2f2b0273667",
+      "pages": 26
+    },
+    {
+      "file": "kk41-3-4.pdf",
+      "sha256": "a5c4d80fa9c4cf28b17d070fb7929030d19ea4927ce4ccc7ce9de1c8c9c4aeb7",
+      "pages": 36
+    },
+    {
+      "file": "kk41-3-3.pdf",
+      "sha256": "329bb4ad3ca429d7899e3018f6dbeadccc409841ef3bd2f1ddd82ee435a7315e",
+      "pages": 30
+    },
+    {
+      "file": "kk41-3-2.pdf",
+      "sha256": "da663c5fcf87061857cefe7507453f5c8c69c3264f55c2d40151def18421db7c",
+      "pages": 14
+    },
+    {
+      "file": "kk41-3-1.pdf",
+      "sha256": "e02d4ebddab503f788f616c7f96fcdbd6ccdbdab13b3c9ea58c098c80d86d012",
+      "pages": 42
+    },
+    {
+      "file": "kk41-2-3.pdf",
+      "sha256": "fe183158c9a432fb08195e2a6b3de6492508a47943605c8c74cc8496d9bed89f",
+      "pages": 50
+    },
+    {
+      "file": "kk41-2-2.pdf",
+      "sha256": "1b79b20459a00d7d71d12a798b34dde951c784d66e160562fdcb042d495bafd1",
+      "pages": 52
+    },
+    {
+      "file": "kk41-2-1.pdf",
+      "sha256": "889f62266689b170781207ed559a94c203b7917b4fdebe419fbd4fa30c73f2d4",
+      "pages": 18
+    },
+    {
+      "file": "kk41-1-2.pdf",
+      "sha256": "c2b60a0dcf5229ed2e969a7dd4fd251957e6aff86e1792dd6a296a08be03be36",
+      "pages": 38
+    },
+    {
+      "file": "kk41-1-1.pdf",
+      "sha256": "07ab3b5635f2265e2ab101f0528447cd88c164f4e4ce4ad9e5d9ada5aeef9616",
+      "pages": 56
+    },
+    {
+      "file": "kk40-4-6.pdf",
+      "sha256": "95d365567734f82bf185e539c6ad3d3fe1decaeace998149364723d66fd5eef4",
+      "pages": 50
+    },
+    {
+      "file": "kk40-4-5.pdf",
+      "sha256": "85363b40c6a54d2d3630abb190262fa587f6b3f8c2b60279dc1535b1e24e74e7",
+      "pages": 38
+    },
+    {
+      "file": "kk40-4-4.pdf",
+      "sha256": "cb8c15b655189bcc3ebbb6261f99fdd53ba9014af8ab1caac438429732c23c1c",
+      "pages": 42
+    },
+    {
+      "file": "kk40-4-3.pdf",
+      "sha256": "36b9946b1eea23d37ade57878a5fb4378d502bc8e8eedb79546aff7f1fb3ba0b",
+      "pages": 30
+    },
+    {
+      "file": "kk40-4-2.pdf",
+      "sha256": "25b98c04080a42d77be1d02af37ebbf4882307ad97c5af99346664ff55f46649",
+      "pages": 4
+    },
+    {
+      "file": "kk40-4-1.pdf",
+      "sha256": "3cccd985e7c92b46c19ad380edaa91c807b4bb94f22ba9f57cd420bd237f3268",
+      "pages": 20
+    },
+    {
+      "file": "kk40-3-5.pdf",
+      "sha256": "e7f984687ca2f5180f41b1ff052656daafe41f72ce8fecf65d11ede9e80d4258",
+      "pages": 32
+    },
+    {
+      "file": "kk40-3-4.pdf",
+      "sha256": "a918cef637cece00b4dc5e54cf2c47d13ad64ba72e1856f3b957a9c5d2b39d49",
+      "pages": 24
+    },
+    {
+      "file": "kk40-3-3.pdf",
+      "sha256": "fb7535686413d7f1946de4df6dab3975a40e3fdc01856c7e5793242d7547048e",
+      "pages": 26
+    },
+    {
+      "file": "kk40-3-2.pdf",
+      "sha256": "8cd1e8bfe3df7ede650d5ad4912b9890cfe97c6ba0b6354bc57091375789cb97",
+      "pages": 32
+    },
+    {
+      "file": "kk40-3-1.pdf",
+      "sha256": "bb3a9851df9825f89b3826f2063a6c102df33f053ba0783ae49fa3099a43651e",
+      "pages": 44
+    },
+    {
+      "file": "kk40-2-3.pdf",
+      "sha256": "4cf2f0dcac6f0b56aab673a2ea4373f0a3661bb976fc5e778733b7b1c83d8380",
+      "pages": 30
+    },
+    {
+      "file": "kk40-2-2.pdf",
+      "sha256": "75d4e08a1042d8d8cfd9b34156c21453990c5a51d707e4fa56e11e82fd634180",
+      "pages": 38
+    },
+    {
+      "file": "kk40-2-1.pdf",
+      "sha256": "a8df6ec69825b40ec0ce66191da5a141f63d59469ee5b72196f7d39475171e3f",
+      "pages": 56
+    },
+    {
+      "file": "kk40-1-3.pdf",
+      "sha256": "b12015fe70f5eaa56718efc89cf09ed50042027b95724480108e4ba357e5ea2a",
+      "pages": 44
+    },
+    {
+      "file": "kk39-4-1.pdf",
+      "sha256": "74d476eb36c1dd3e8c04c6888806b8e4171806cd27f2de2fe298142473a26557",
+      "pages": 24
+    }
+  ]
+}

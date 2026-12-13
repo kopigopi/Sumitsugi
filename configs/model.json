@@ -1,0 +1,6 @@
+{
+  "id": "sbintuitions/modernbert-ja-310m",
+  "revision": "77675fc96a7e445e982e2ba90246b816efc74ec6",
+  "vocab_size": 102400,
+  "special_ids": {"unk":0,"bos":1,"eos":2,"pad":3,"sep":4,"mask":5,"cls":6}
+}

@@ -1,0 +1,12 @@
+Sumitsugi
+Copyright 2026 kopigopi
+
+Sumitsugi fine-tunes ModernBERT-Ja-310M by SB Intuitions for Japanese
+OCR text recovery. The upstream model and tokenizer are covered by
+the MIT license reproduced in LICENSE.upstream.
+
+Base revision 77675fc96a7e445e982e2ba90246b816efc74ec6
+https://huggingface.co/sbintuitions/modernbert-ja-310m
+
+The published configuration sets tie_word_embeddings to false to
+preserve the separately learned input and output matrices.

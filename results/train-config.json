@@ -1,0 +1,61 @@
+{
+  "model": {
+    "id": "sbintuitions/modernbert-ja-310m",
+    "revision": "77675fc96a7e445e982e2ba90246b816efc74ec6",
+    "vocab_size": 102400,
+    "special_ids": {
+      "unk": 0,
+      "bos": 1,
+      "eos": 2,
+      "pad": 3,
+      "sep": 4,
+      "mask": 5,
+      "cls": 6
+    }
+  },
+  "commit": "366fe0c5a58b07b2f46ee9f9e766192bcc75d7c8",
+  "seed": 42,
+  "weights": {
+    "general": 0.75,
+    "domain_clean": 0.15,
+    "real_ocr_aligned": 0.1
+  },
+  "noise": 0.03,
+  "modes": {
+    "ocr": 0.5,
+    "partial": 0.25,
+    "wide": 0.25
+  },
+  "length": 2048,
+  "micro_batch": 4,
+  "grad_accum": 16,
+  "lr": 3e-05,
+  "betas": [
+    0.9,
+    0.98
+  ],
+  "weight_decay": 0.01,
+  "max_grad_norm": 1.0,
+  "optimizer": "AdamW",
+  "schedule": "cosine",
+  "warmup": 150,
+  "steps": 3000,
+  "eval_interval": 250,
+  "attention": "sdpa",
+  "autocast": "bf16",
+  "gradient_checkpointing": true,
+  "reason": "",
+  "environment": {
+    "python": "3.13.18",
+    "device": "TPU v5e",
+    "devices": 1,
+    "packages": {
+      "torch": "2.14.1+cpu",
+      "torch_tpu": "0.2.0",
+      "transformers": "5.24.1",
+      "pyarrow": "26.0.1",
+      "safetensors": "0.8.0",
+      "numpy": "2.4.6"
+    }
+  }
+}
